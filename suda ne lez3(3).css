@@ -121,3 +121,51 @@ img {
     position: fixed;
     right: 900px;
 }
+
+.side-heart-1 {
+    text-align: center;
+    position: absolute;
+    top: 27%;
+    color: pink;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 0;
+    animation: float-1 2s ease-in-out infinite alternate;
+}
+.side-heart-2 {
+    text-align: center;
+    position: absolute;
+    top: 27%;
+    color: pink;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 0;
+    animation: float-2 2s ease-in-out infinite alternate;
+}
+
+.heart-1 {
+    left: 5px;
+}
+
+.heart-2 {
+right: 10px;
+}
+
+
+
+@keyframes float-1 {
+    from {
+        transform: translateY(-30px);
+    }
+    to {
+        transform: translateY(30px);
+    }
+}
+@keyframes float-2 {
+    from {
+        transform: translateY(30px);
+    }
+    to {
+        transform: translateY(-30px);
+    }
+}
