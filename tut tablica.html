@@ -108,6 +108,26 @@
 </style>
 
 <body>
+<div id="anime-progress" style="position: fixed; bottom: 15px; right: 15px; background: rgba(20, 20, 20, 0.9); color: #fff; padding: 12px 18px; border-radius: 10px; font-family: sans-serif; font-size: 14px; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+  Anime Progress....
+</div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const watched = document.querySelectorAll('.th-wached').length;
+    const halfWatched = document.querySelectorAll('.th-half-wached').length;
+    const notWatched = document.querySelectorAll('.th-notwached').length;
+    const total = watched + halfWatched + notWatched;
+    const percentFull = total > 0 ? ((watched / total) * 100).toFixed(2) : 0;
+    const percentNotFull = total > 0 ? ((notWatched / total) * 100).toFixed(2) : 0;
+    const percentWithHalf = total > 0 ? (((watched + halfWatched * 0.5) / total) * 100).toFixed(2) : 0;
+
+    document.getElementById('anime-progress').innerHTML = `
+      <div style="margin-bottom: 4px;"> подивились: <b>${percentFull}%</b> | не подивились: <b>${percentNotFull}%</b> (${watched} / ${total})</div>
+      <div style="font-size: 12px; color: #bbb;">подивились: ${watched} | недодивились: ${halfWatched} | не подивились: ${notWatched}</div>
+    `;
+  });
+</script>
     <button>
         <a href="suda smotri(1).html">вернутся назад в меню</a>
     </button>
